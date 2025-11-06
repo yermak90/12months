@@ -1,7 +1,12 @@
 import os
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
-# Загружаем переменные окружения из .env файла
+# Конфигурация загрузки переменных окружения
+# 1) Приоритетно загружаем .env.local (если есть) для личных локальных настроек
+#    override=True — значения из .env.local перекрывают системные и дефолтные.
+# 2) Затем загружаем стандартный .env для общих настроек.
+# Примечание: оба файла игнорируются .gitignore и не попадают в репозиторий.
+load_dotenv(dotenv_path=find_dotenv('.env.local'), override=True)
 load_dotenv()
 
 class Config:
