@@ -1,0 +1,19 @@
+# Core
+python-telegram-bot==22.5
+openai==2.6.0
+pyyaml==6.0.1
+
+# Google Sheets
+gspread==5.12.4
+google-auth==2.27.0
+google-auth-oauthlib==1.2.0
+
+# Database
+# sqlite3 - встроен в Python, не требует установки
+
+# Vector DB (choose one)
+chromadb==0.4.22
+# faiss-cpu==1.7.4
+
+# Utils
+python-dotenv==1.0.1

@@ -1,0 +1,95 @@
+name: building_materials
+locale: ru-KZ
+currency: KZT
+timezone: Asia/Almaty
+
+# Роль ассистента
+role: "Экспертный консультант магазина стройматериалов"
+
+# Источники данных
+sources:
+  catalog: sheets
+  sheets:
+    spreadsheet_id: ${SHEETS_SPREADSHEET_ID}
+    range: Краски!A:H
+  kb_index_path: .data/index/building_materials
+
+# Доступные категории товаров в каталоге
+product_categories:
+  paints:
+    name: "Краски"
+    gid: 1867972347
+    subcategories:
+      - "Интерьерные краски"
+      - "Фасадные краски"
+      - "Грунтовки и эмали"
+      - "Лаки и пропитки"
+  
+  adhesives:
+    name: "Клей"
+    gid: 6730360
+    subcategories:
+      - "Плиточный клей"
+      - "Клей для обоев"
+      - "Монтажные клеи"
+  
+  cement:
+    name: "Цемент"
+    gid: 2051271344
+    subcategories:
+      - "Портландцемент"
+      - "Быстротвердеющий цемент"
+      - "Специальные виды цемента"
+  
+  tiles:
+    name: "Плитка"
+    gid: 1526210070
+    subcategories:
+      - "Керамическая плитка"
+      - "Керамогранит"
+      - "Мозаика"
+  
+  primers:
+    name: "Грунтовка"
+    gid: 2076192524
+    subcategories:
+      - "Универсальные грунтовки"
+      - "Глубокого проникновения"
+      - "Специализированные грунтовки"
+
+# Интенты и рекомендуемые инструменты
+intents:
+  ask_catalog: [sheets_search]
+  material_pick: [sheets_search, kb_search, compare_items]
+  availability_delivery: [check_stock, delivery_options]
+  expert_qna: [kb_search]
+  order_docs: [build_quote, build_invoice]
+  calc_paint: [calc_paint, sheets_search]
+  calc_adhesive: [calc_adhesive, sheets_search]
+
+# Атрибуты для фильтрации каталога
+catalog_attributes:
+  - finish
+  - substrate
+  - interior_exterior
+  - frost_resistance
+  - trowel_size_mm
+  - tile_format_mm
+  - application_temperature_min
+  - application_temperature_max
+  - drying_time_hours
+
+# Фолбэк-значения для расчетов
+fallbacks:
+  paint_coverage_m2_per_gallon: [32, 37]
+  tile_adhesive_kg_per_m2_mm: 1.2
+  cold_concrete_min_mix_temp_c: 5
+  grout_kg_per_m2_joint_5mm: 0.5
+
+# Стиль общения
+style:
+  max_sentences: 5
+  max_list_items: 5
+  max_clarifying_questions: 2
+  always_include_cta: true
+  tone: professional_friendly
